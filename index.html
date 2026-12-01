@@ -35,7 +35,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .menu{display:none;background:none;border:0;color:#fff;font-size:26px}
 @media(max-width:860px){.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;padding:20px 24px;gap:16px}.links.open{display:flex}.menu{display:block}nav .btn{display:none}}
 /* hero + app */
-.hero{background:var(--ink);color:#fff;padding:64px 0 0;overflow:hidden}
+.hero{background:radial-gradient(900px 500px at 88% -10%,#0f766e66,transparent 60%),linear-gradient(#ffffff09 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/48px 48px,var(--ink);color:#fff;padding:64px 0 0;overflow:hidden}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;max-width:15ch}
 .hero p{color:#b4cfcc;font-size:19px;max-width:52ch;margin:20px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -82,7 +82,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .pop .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .pop button,.pop a{font:700 13px 'DM Sans';border:0;border-radius:99px;padding:8px 14px;cursor:pointer;background:var(--ink);color:#fff}
 .pop a{background:var(--mint);color:var(--ink)}
-.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:900;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;box-shadow:0 4px 20px #0005;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast{position:absolute;top:68px;left:50%;transform:translateX(-50%);z-index:900;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;box-shadow:0 4px 20px #0005;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 dialog{border:0;border-radius:22px;padding:0;width:min(360px,92vw);box-shadow:0 20px 80px #0008}
 dialog::backdrop{background:#072327aa}
@@ -91,6 +91,33 @@ dialog::backdrop{background:#072327aa}
 .pass p{color:var(--muted);font-size:14px}
 .pass .btn{margin-top:18px;background:var(--ink);color:#fff;width:100%}
 @media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:380px 260px;height:auto}.mapbox{order:-1}.panel{border-right:0}}
+/* upgrades */
+.hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;margin-bottom:48px}
+.hero-top .stats{margin-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff30;background:#ffffff0f;border-radius:99px;padding:6px 16px;font-size:14px;color:#cfe5e2;margin-bottom:22px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #4ade80aa}70%,100%{box-shadow:0 0 0 10px #4ade8000}}
+.ticket{background:#fff;color:var(--text);border-radius:22px;padding:24px;transform:rotate(3deg);box-shadow:0 30px 70px #0008;max-width:340px;justify-self:center;width:100%}
+.tk-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.tk-top b{background:#fef3c7;color:#92400e;padding:2px 10px;border-radius:99px}
+.ticket h3{font-size:24px}.ticket p{color:var(--muted);font-size:14px;margin-top:4px}
+.tk-tok{position:relative;border-top:2px dashed var(--line);margin-top:40px;padding-top:20px;font:800 36px 'Bricolage Grotesque';letter-spacing:.14em;text-align:center;color:var(--ink)}
+.tk-tok:before,.tk-tok:after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.tk-tok:before{left:-37px}.tk-tok:after{right:-37px}
+.tk-bar{height:34px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#fff 2px 5px,var(--ink) 5px 6px,#fff 6px 10px)}
+.search{position:absolute;top:14px;left:14px;right:70px;max-width:380px;z-index:800;display:flex;background:#fff;border-radius:14px;box-shadow:0 2px 14px #0003;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;padding:13px 16px;font:500 15px 'DM Sans';outline:0}
+.search button{border:0;background:var(--ink);color:#fff;width:50px;font-size:19px;cursor:pointer}
+.legend{position:absolute;bottom:96px;left:14px;z-index:800;background:#ffffffee;border-radius:12px;padding:8px 12px;display:flex;gap:12px;font-size:12px;font-weight:500;box-shadow:0 2px 10px #0002}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.mk.s-available:after{content:"";position:absolute;left:10px;top:40px;width:18px;height:7px;border-radius:50%;background:var(--c);animation:pl 2s infinite}
+@keyframes pl{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.leaflet-lbl-pane img{filter:drop-shadow(0 0 1.2px #000)}
+.layers button[aria-pressed=false].t-hyb{opacity:.6}
+.team .usn{display:inline-block;margin-top:10px;background:var(--mint);color:var(--ink);border-radius:99px;padding:3px 12px;font-weight:700;font-size:13px;letter-spacing:.04em}
+.team .guide .av{background:var(--amber);color:var(--ink)}
+.team .card{transition:transform .2s,box-shadow .2s}.team .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #07232714}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr}.ticket{display:none}}
 /* content */
 .alt{background:var(--sand)}
 .grid{display:grid;gap:20px;margin-top:40px}
@@ -117,7 +144,7 @@ dialog::backdrop{background:#072327aa}
 .team .card{text-align:center}.av{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--amber);font:800 26px 'Bricolage Grotesque';display:grid;place-items:center;margin:0 auto 14px}
 footer{background:var(--ink);color:#9dbab7;padding:36px 0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.res{grid-template-columns:1fr}section{padding:64px 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
@@ -129,10 +156,11 @@ footer{background:var(--ink);color:#9dbab7;padding:36px 0;font-size:14px}footer 
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>Find parking in seconds, not circles.</h1>
+  <div class="hero-top"><div><div class="pill"><span class="dot"></span>Community project · SDG 9, 11, 13</div><h1>Find parking in seconds, not circles.</h1>
   <p>ParkShare connects drivers with unused private parking spaces in their own neighbourhood: free, instant, and kinder to the air we breathe.</p>
   <div class="cta"><a class="btn" href="#demo">Try the live map</a><a class="btn ghost" href="#results">View pilot results</a></div>
-  <div class="stats"><div><b>500 m</b><span>search radius</span></div><div><b>1 tap</b><span>to reserve</span></div><div><b>₹0</b><span>always free</span></div></div>
+  <div class="stats"><div><b>500 m</b><span>search radius</span></div><div><b>1 tap</b><span>to reserve</span></div><div><b>₹0</b><span>always free</span></div></div></div>
+  <div class="ticket" aria-hidden="true"><div class="tk-top"><span>Digital pass</span><b>Reserved</b></div><h3>Anita’s driveway</h3><p>Car · 9 AM – 6 PM · 120 m away</p><div class="tk-tok">K7Q49X</div><div class="tk-bar"></div></div></div>
 
   <div class="app" id="demo">
     <aside class="panel">
@@ -147,10 +175,12 @@ footer{background:var(--ink);color:#9dbab7;padding:36px 0;font-size:14px}footer 
     <div class="mapbox">
       <div id="map" aria-label="Parking map"></div>
       <div class="toast" id="toast"></div>
+      <form class="search" id="sform" role="search"><input id="q" placeholder="Search an area, e.g. Indiranagar, Bengaluru" aria-label="Search an area"><button aria-label="Search">⌕</button></form>
+      <div class="legend"><span><i style="background:#16a34a"></i>Available</span><span><i style="background:#f59e0b"></i>Reserved</span><span><i style="background:#dc2626"></i>Occupied</span></div>
       <div class="layers" role="group" aria-label="Map type">
         <button class="t-map" data-l="map" aria-pressed="true"><i></i>Map</button>
         <button class="t-sat" data-l="sat" aria-pressed="false"><i></i>Satellite</button>
-        <button class="t-hyb" data-l="hyb" aria-pressed="false"><i></i>Hybrid</button>
+        <button class="t-hyb" data-l="lbl" aria-pressed="false" title="Show place and road names on satellite"><i></i>Labels</button>
       </div>
       <div class="fab"><button id="locate" title="Use my location" aria-label="Use my location">◎</button><button id="reset" title="Reset view" aria-label="Reset view">⌂</button></div>
     </div>
@@ -235,10 +265,10 @@ footer{background:var(--ink);color:#9dbab7;padding:36px 0;font-size:14px}footer 
   <h2>The people behind ParkShare</h2>
   <p class="lead">Aerospace Engineering · VTU Community Project (1BCP308)</p>
   <div class="grid g4">
-    <div class="card"><div class="av">V</div><h3>Vinmay Gowda</h3><p>Team member · USN</p></div>
-    <div class="card"><div class="av">B</div><h3>Teammate 2</h3><p>Team member · USN</p></div>
-    <div class="card"><div class="av">C</div><h3>Teammate 3</h3><p>Team member · USN</p></div>
-    <div class="card"><div class="av">G</div><h3>Guide Name</h3><p>Project guide</p></div>
+    <div class="card"><div class="av">V</div><h3>Vinmay Gowda</h3><p>Team member</p></div>
+    <div class="card"><div class="av">Y</div><h3>Yashaswini N P</h3><p>Team member</p><span class="usn">1AH25AE050</span></div>
+    <div class="card"><div class="av">S</div><h3>Sai Charan Reddy V N</h3><p>Team member</p><span class="usn">1AH25AE031</span></div>
+    <div class="card guide"><div class="av">J</div><h3>Mr. Jegatheesh K S</h3><p>Project guide</p></div>
   </div>
 </div></section>
 
@@ -259,18 +289,26 @@ const DEMO=[
 const COL={available:'#16a34a',reserved:'#f59e0b',occupied:'#dc2626'};
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView(center,16);
 L.control.zoom({position:'topright'}).addTo(map);
-const base={
- map:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}),
- sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'})
-};
-const labels=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/dark_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',pane:'overlayPane'});
-base.map.addTo(map);
-document.querySelectorAll('.layers button').forEach(b=>b.onclick=()=>{
- const l=b.dataset.l;
- [base.map,base.sat,labels].forEach(x=>map.hasLayer(x)&&map.removeLayer(x));
- if(l==='map')base.map.addTo(map);else{base.sat.addTo(map);if(l==='hyb')labels.addTo(map);}
- document.querySelectorAll('.layers button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+let mode='map',showLbl=true;
+const bm=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'});
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
+map.createPane('lbl');map.getPane('lbl').style.zIndex=450;map.getPane('lbl').style.pointerEvents='none';
+const ref='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/';
+const labs=L.layerGroup([
+ L.tileLayer(ref+'World_Transportation/MapServer/tile/{z}/{y}/{x}',{pane:'lbl',maxZoom:20,maxNativeZoom:19}),
+ L.tileLayer(ref+'World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'lbl',maxZoom:20,maxNativeZoom:19,attribution:'Labels © Esri'})
+]);
+const B=document.querySelectorAll('.layers button');
+function applyLayers(){
+ [bm,sat,labs].forEach(x=>map.hasLayer(x)&&map.removeLayer(x));
+ if(mode==='map')bm.addTo(map);else{sat.addTo(map);if(showLbl)labs.addTo(map);}
+ B.forEach(b=>{const l=b.dataset.l;b.setAttribute('aria-pressed',l==='lbl'?(mode==='sat'&&showLbl):l===mode)});
+}
+B.forEach(b=>b.onclick=()=>{const l=b.dataset.l;
+ if(l==='lbl'){if(mode==='map'){mode='sat';showLbl=true}else showLbl=!showLbl}else mode=l;
+ applyLayers();
 });
+applyLayers();
 const ring=L.circle(center,{radius:500,color:'#0f766e',weight:2,fillColor:'#0f766e',fillOpacity:.07,dashArray:'6 6'}).addTo(map);
 const meMk=L.marker(center,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),interactive:false}).addTo(map);
 const layer=L.layerGroup().addTo(map);
@@ -313,13 +351,23 @@ function render(){
  });
 }
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
+function setCenter(c){center=c;ring.setLatLng(c);meMk.setLatLng(c);render();map.flyTo(c,16)}
+document.getElementById('sform').onsubmit=async e=>{
+ e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return;
+ toast('Searching…');
+ try{
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
+  const j=await r.json();
+  if(!j.length)return toast('No place found. Try a nearby landmark.');
+  setCenter([+j[0].lat,+j[0].lon]);toast(j[0].display_name.split(',').slice(0,2).join(','));
+ }catch(err){toast('Search needs an internet connection')}
+};
 document.getElementById('reset').onclick=()=>map.flyTo(center,16);
 document.getElementById('locate').onclick=()=>{
  if(!navigator.geolocation)return toast('Location is not supported on this device');
  toast('Finding your location…');
  navigator.geolocation.getCurrentPosition(p=>{
-  center=[p.coords.latitude,p.coords.longitude];
-  ring.setLatLng(center);meMk.setLatLng(center);render();map.flyTo(center,16);
+  setCenter([p.coords.latitude,p.coords.longitude]);
   toast('Showing demo slots around you');
  },()=>toast('Location blocked. Allow access in your browser settings.'),{enableHighAccuracy:true,timeout:10000});
 };
